@@ -1,0 +1,1227 @@
+suyash@Suyashs-MacBook-Pro RougeLite % python3 main.py
+
+== UNSTABLE DEPTHS — MAIN MENU ==
+Choose game mode or contract:
+[1] Contract: The Damp Cellar
+    A shallow storage cellar. Plentiful supplies, few hazards, low risk.
+    Danger: ★☆☆☆☆  ·  Reward Multiplier: 1.0x  ·  Planned Rooms: 8
+[2] Contract: The Crypt Descent
+    The standard explorer's challenge through crumbling stone halls.
+    Danger: ★★☆☆☆  ·  Reward Multiplier: 0.95x  ·  Planned Rooms: 12
+[3] Contract: The Iron Tomb
+    A deep, unforgiving vault. Treacherous traps, scarce provisions, enormous reward.
+    Danger: ★★★★☆  ·  Reward Multiplier: 1.9x  ·  Planned Rooms: 18
+[4] Build Mode (M3b: Author your own dungeon)
+[5] Quick Play (Standard Crypt)
+
+Select option [1-5] (default: 1) > 4
+
+========================================
+   UNSTABLE DEPTHS — BUILD MODE (M3b)   
+   Shape the Odds. Author the Dark.     
+========================================
+Build Seed: 1557655160  |  Starting Budget: 12 pts
+
+
+--- STEP 1/4: DUNGEON SCALE & DEPTH ---
+Goal: Determine target room count using Coin Streak push-your-luck (higher streak = deeper dungeon, higher reward)
+Device: [COIN_STREAK]  ·  Mechanic: Streak 0-5 adds +2 rooms per streak
+Current Budget: 12 pts
+
+Coin Toss: Flipping a fair coin repeatedly until Tails (push-your-luck)...
+
+Press Enter to roll the device...
+
+Flipping coin
+  Flip 1: ✖ TAILS!
+=> STREAK: 0 Heads!
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-1 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -1 budget. New result: 1 Heads (HEADS, TAILS)
+
+--- STEP 1/4: DUNGEON SCALE & DEPTH ---
+Goal: Determine target room count using Coin Streak push-your-luck (higher streak = deeper dungeon, higher reward)
+Device: [COIN_STREAK]  ·  Mechanic: Streak 0-5 adds +2 rooms per streak
+Current Budget: 11 pts
+
+Coin Toss: Flipping a fair coin repeatedly until Tails (push-your-luck)...
+Current rolled outcome: [1 Heads (HEADS, TAILS)]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-2 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -2 budget. New result: 3 Heads (HEADS, HEADS, HEADS, TAILS)
+
+--- STEP 1/4: DUNGEON SCALE & DEPTH ---
+Goal: Determine target room count using Coin Streak push-your-luck (higher streak = deeper dungeon, higher reward)
+Device: [COIN_STREAK]  ·  Mechanic: Streak 0-5 adds +2 rooms per streak
+Current Budget: 9 pts
+
+Coin Toss: Flipping a fair coin repeatedly until Tails (push-your-luck)...
+Current rolled outcome: [3 Heads (HEADS, HEADS, HEADS, TAILS)]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-3 Budget pts)
+ [Q] Abort generation
+
+Your decision > 1
+✓ Outcome committed!
+  Effect: Planned rooms changed from 10 to 14 (Threshold T = 6).
+
+--- STEP 2/4: HAZARD & TRAP DENSITY ---
+Goal: Determine hazard concentration using 2d6 roll (extremes = higher danger, more budget/reward)
+Device: [TWO_D6]  ·  Mechanic: 2-4: Treacherous (high hazard), 5-9: Moderate, 10-12: Guarded (low hazard)
+Current Budget: 9 pts
+
+Dice Roll: Rolling 2 six-sided dice (2d6)...
+
+Press Enter to roll the device...
+
+Rolling 2d6... LANDED ON: [9]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-1 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -1 budget. New result: 3
+
+--- STEP 2/4: HAZARD & TRAP DENSITY ---
+Goal: Determine hazard concentration using 2d6 roll (extremes = higher danger, more budget/reward)
+Device: [TWO_D6]  ·  Mechanic: 2-4: Treacherous (high hazard), 5-9: Moderate, 10-12: Guarded (low hazard)
+Current Budget: 8 pts
+
+Dice Roll: Rolling 2 six-sided dice (2d6)...
+Current rolled outcome: [3]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-2 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -2 budget. New result: 9
+
+--- STEP 2/4: HAZARD & TRAP DENSITY ---
+Goal: Determine hazard concentration using 2d6 roll (extremes = higher danger, more budget/reward)
+Device: [TWO_D6]  ·  Mechanic: 2-4: Treacherous (high hazard), 5-9: Moderate, 10-12: Guarded (low hazard)
+Current Budget: 6 pts
+
+Dice Roll: Rolling 2 six-sided dice (2d6)...
+Current rolled outcome: [9]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-3 Budget pts)
+ [Q] Abort generation
+
+Your decision > 1
+✓ Outcome committed!
+  Effect: Moderate Roll (9). Standard hazard and provision distribution maintained.
+
+--- STEP 3/4: VAULT THEMATIC FOCUS ---
+Goal: Roll room-type priority wheel for special distribution
+Device: [WEIGHTED]  ·  Mechanic: Empty, Supplies, Hazards, Loot, Anchors, Exits
+Current Budget: 6 pts
+
+Wheel Slices & Odds:
+  Empty      | ■■■■■■■■   40 pts (40.0%)
+  Supplies   | ■■■■       20 pts (20.0%)
+  Hazard     | ■■■■       20 pts (20.0%)
+  Loot       | ■■■        15 pts (15.0%)
+  Anchor     | ■          5 pts (5.0%)
+  Exit       | ■          0 pts (0.0%)
+
+Press Enter to roll the device...
+
+Spinning wheel.... LANDED ON: [EMPTY]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-1 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -1 budget. New result: loot
+
+--- STEP 3/4: VAULT THEMATIC FOCUS ---
+Goal: Roll room-type priority wheel for special distribution
+Device: [WEIGHTED]  ·  Mechanic: Empty, Supplies, Hazards, Loot, Anchors, Exits
+Current Budget: 5 pts
+
+Wheel Slices & Odds:
+  Empty      | ■■■■■■■■   40 pts (40.0%)
+  Supplies   | ■■■■       20 pts (20.0%)
+  Hazard     | ■■■■       20 pts (20.0%)
+  Loot       | ■■■        15 pts (15.0%)
+  Anchor     | ■          5 pts (5.0%)
+  Exit       | ■          0 pts (0.0%)
+Current rolled outcome: [loot]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-2 Budget pts)
+ [Q] Abort generation
+
+Your decision > 1
+✓ Outcome committed!
+  Effect: Wheel priority on [LOOT]: Weight increased from 15 to 25 (+10 weight, ~25% presence).
+
+--- STEP 4/4: REALITY ANCHORS & EXIT LEVERS ---
+Goal: Flip for rare escape route or anchor stabilization
+Device: [COIN_STREAK]  ·  Mechanic: Streak determines starting Reality Integrity & found exits
+Current Budget: 5 pts
+
+Coin Toss: Flipping a fair coin repeatedly until Tails (push-your-luck)...
+
+Press Enter to roll the device...
+
+Flipping coin
+  Flip 1: ✖ TAILS!
+=> STREAK: 0 Heads!
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-1 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -1 budget. New result: 0 Heads (TAILS)
+
+--- STEP 4/4: REALITY ANCHORS & EXIT LEVERS ---
+Goal: Flip for rare escape route or anchor stabilization
+Device: [COIN_STREAK]  ·  Mechanic: Streak determines starting Reality Integrity & found exits
+Current Budget: 4 pts
+
+Coin Toss: Flipping a fair coin repeatedly until Tails (push-your-luck)...
+Current rolled outcome: [0 Heads (TAILS)]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-2 Budget pts)
+ [Q] Abort generation
+
+Your decision > 2
+
+Rerolled for -2 budget. New result: 1 Heads (HEADS, TAILS)
+
+--- STEP 4/4: REALITY ANCHORS & EXIT LEVERS ---
+Goal: Flip for rare escape route or anchor stabilization
+Device: [COIN_STREAK]  ·  Mechanic: Streak determines starting Reality Integrity & found exits
+Current Budget: 2 pts
+
+Coin Toss: Flipping a fair coin repeatedly until Tails (push-your-luck)...
+Current rolled outcome: [1 Heads (HEADS, TAILS)]
+
+Options:
+ [1] Accept and Commit this outcome
+ [2] Paid Reroll (-3 Budget pts) [INSUFFICIENT BUDGET]
+ [Q] Abort generation
+
+Your decision > 1
+✓ Outcome committed!
+  Effect: Modest Streak (1 Heads). Standard dungeon anchor frequency maintained.
+
+========================================
+      DUNGEON GENERATION COMPLETE!      
+========================================
+Name: Vault #5160
+Planned Rooms: 14  ·  Threshold T: 6
+Danger Rating: ★★☆☆☆
+Reward Rating: ★★★☆☆
+Score Multiplier: 1.15x
+Remaining Budget: 2 pts
+Rooms Resolved: 15
+
+Export to custom_vault.dungeon file? [y/N] > y
+✓ Saved to custom_vault.dungeon
+
+Explore this authored dungeon now? [Y/n] > y
+
+UNSTABLE DEPTHS — Exploration
+Dungeon: Vault #5160 (Seed: 1557655160)
+Danger Rating: ★★☆☆☆  ·  Reward Rating: ★★★☆☆  ·  Multiplier: 1.15x
+Reach the entrance again after it unseals, or escape through a found exit.
+
+== The Sealed Entrance ==
+The stair behind you is sealed by cold, unmoving stone.
+Exits: N, S
+HP 10/10  Supplies 15  Loot 0  Mult: 1.15x  Integrity ██████████ 300/300
+Rooms explored: 0 · entrance sealed (explore 40% of the dungeon)
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+
+== Tax Collector's Room ==
+Coin glints under a collapsed writing desk.
+You see: a cache worth 4 loot. [L]oot it.
+Exits: E, N, S, W
+HP 10/10  Supplies 14  Loot 0  Mult: 1.15x  Integrity ██████████ 292/300
+Rooms explored: 1 · entrance sealed (explore 40% of the dungeon)
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > l
+! You take 4 loot. It only counts if you escape.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, S, W
+HP 10/10  Supplies 13  Loot 4  Mult: 1.15x  Integrity █████████░ 284/300
+Rooms explored: 2 · entrance sealed (explore 40% of the dungeon)
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+! You take the cache. +12 Supplies.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A well-packed cache of rations is tucked beneath the flagstones.
+Exits: E, S, W
+HP 10/10  Supplies 24  Loot 4  Mult: 1.15x  Integrity █████████░ 276/300
+Rooms explored: 3 · entrance sealed (explore 40% of the dungeon)
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, S, W
+HP 10/10  Supplies 23  Loot 4  Mult: 1.15x  Integrity █████████░ 268/300
+Rooms explored: 4 · entrance sealed (explore 40% of the dungeon)
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, N, S, W
+HP 10/10  Supplies 22  Loot 4  Mult: 1.15x  Integrity █████████░ 260/300
+Rooms explored: 5 · entrance sealed (explore 40% of the dungeon)
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! THE ENTRANCE UNSEALS. A distant mechanism answers with a heavy click.
+
+== Tax Collector's Room ==
+Coin glints under a collapsed writing desk.
+You see: a cache worth 5 loot. [L]oot it.
+Exits: N, S
+HP 10/10  Supplies 21  Loot 4  Mult: 1.15x  Integrity ████████░░ 252/300
+Rooms explored: 6 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > l
+! You take 5 loot. It only counts if you escape.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -2.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: N, S
+HP 8/10  Supplies 20  Loot 9  Mult: 1.15x  Integrity ████████░░ 244/300
+Rooms explored: 7 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! You take the stock. +8 Supplies.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. A practical stock of travel bread and clean water fills the crate.
+Exits: E, N, S, W
+HP 8/10  Supplies 27  Loot 9  Mult: 1.15x  Integrity ████████░░ 236/300
+Rooms explored: 8 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+
+== Tax Collector's Room ==
+Coin glints under a collapsed writing desk.
+You see: a cache worth 4 loot. [L]oot it.
+Exits: E, N, S, W
+HP 8/10  Supplies 26  Loot 9  Mult: 1.15x  Integrity ████████░░ 228/300
+Rooms explored: 9 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > l
+! You take 4 loot. It only counts if you escape.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! The anchor steadies the world. Integrity +45.
+
+== Surveyor's Shrine ==
+A brass compass hums on a stone plinth.
+Special: the anchor's glow has faded.
+Exits: E, N, S, W
+HP 8/10  Supplies 25  Loot 13  Mult: 1.15x  Integrity █████████░ 265/300
+Rooms explored: 10 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+[@]                    
+[$] [.] [+] [.] [.]    
+                [$]    
+                [!] [P]
+                [+] [$]
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+! You take the scraps. +4 Supplies.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. Only crumbs and a dented flask remain in the crate.
+Exits: W
+HP 8/10  Supplies 28  Loot 13  Mult: 1.15x  Integrity █████████░ 257/300
+Rooms explored: 11 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+
+== Surveyor's Shrine ==
+A brass compass hums on a stone plinth.
+Special: the anchor's glow has faded.
+Exits: E, N, S, W
+HP 8/10  Supplies 27  Loot 13  Mult: 1.15x  Integrity ████████░░ 255/300
+Rooms explored: 11 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: N, S
+HP 8/10  Supplies 26  Loot 13  Mult: 1.15x  Integrity ████████░░ 247/300
+Rooms explored: 12 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! You take the hoard. +20 Supplies.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. A sealed larder waits here, improbably untouched by time.
+Exits: N, S
+HP 8/10  Supplies 45  Loot 13  Mult: 1.15x  Integrity ████████░░ 239/300
+Rooms explored: 13 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, S, W
+HP 8/10  Supplies 44  Loot 13  Mult: 1.15x  Integrity ████████░░ 231/300
+Rooms explored: 14 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S, W
+HP 8/10  Supplies 43  Loot 13  Mult: 1.15x  Integrity ███████░░░ 223/300
+Rooms explored: 15 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -1.
+
+== Flooded Step ==
+Black water hides a jagged run of submerged masonry.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: N, S, W
+HP 7/10  Supplies 42  Loot 13  Mult: 1.15x  Integrity ███████░░░ 215/300
+Rooms explored: 16 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! You take the stock. +8 Supplies.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+Exits: E, S, W
+HP 9/10  Supplies 47  Loot 13  Mult: 1.15x  Integrity ███████░░░ 205/300
+Rooms explored: 17 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [P]
+[@]                 [.] [.] [?]
+[$] [.] [+] [.] [.] [+]        
+                [$] [.]        
+                [!] [*] [+]    
+                [+] [$]        
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+! You take the scraps. +4 Supplies.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. Only crumbs and a dented flask remain in the crate.
+Exits: E, N, S, W
+HP 9/10  Supplies 50  Loot 13  Mult: 1.15x  Integrity ███████░░░ 197/300
+Rooms explored: 18 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! The anchor steadies the world. Integrity +45.
+
+== Surveyor's Shrine ==
+A brass compass hums on a stone plinth.
+Special: the anchor's glow has faded.
+Exits: N, S
+HP 9/10  Supplies 49  Loot 13  Mult: 1.15x  Integrity ████████░░ 234/300
+Rooms explored: 19 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: N, S
+HP 9/10  Supplies 48  Loot 13  Mult: 1.15x  Integrity ████████░░ 226/300
+Rooms explored: 20 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! You take the cache. +12 Supplies.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A well-packed cache of rations is tucked beneath the flagstones.
+Exits: E, N, S, W
+HP 9/10  Supplies 59  Loot 13  Mult: 1.15x  Integrity ███████░░░ 218/300
+Rooms explored: 21 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S
+HP 9/10  Supplies 58  Loot 13  Mult: 1.15x  Integrity ███████░░░ 210/300
+Rooms explored: 22 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, S
+HP 9/10  Supplies 57  Loot 13  Mult: 1.15x  Integrity ███████░░░ 202/300
+Rooms explored: 23 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [P]    
+                            [.] [+]
+                                [.]
+                                [*]
+                            [?] [+]
+[@]                 [.] [.] [?]    
+[$] [?] [?] [.] [.] [+]            
+                [$] [.]            
+                [!] [*] [+]        
+                [+] [$]            
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, W
+HP 9/10  Supplies 56  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 194/300
+Rooms explored: 24 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You press into uncharted space. Integrity -8.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, S, W
+HP 9/10  Supplies 55  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 186/300
+Rooms explored: 25 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! You take the scraps. +4 Supplies.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. Only crumbs and a dented flask remain in the crate.
+Exits: E, N, S, W
+HP 9/10  Supplies 58  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 178/300
+Rooms explored: 26 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [.] [.] [.]
+                            [?] [+] [P]
+                                [.]    
+                                [*]    
+                            [?] [+]    
+[@]                 [.] [.] [?]        
+[$] [?] [?] [.] [.] [+]                
+                [$] [.]                
+                [?] [*] [+]            
+                [+] [$]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: N, S
+HP 9/10  Supplies 57  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 170/300
+Rooms explored: 27 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! The anchor steadies the world. Integrity +45.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Glowing Alcove ==
+A steady blue seam in the wall makes the air feel briefly solid.
+Special: the anchor's glow has faded.
+Exits: E, N, S, W
+HP 9/10  Supplies 56  Loot 13  Mult: 1.15x  Integrity ███████░░░ 207/300
+Rooms explored: 28 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! You take the stock. +8 Supplies.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+Exits: N, W
+HP 9/10  Supplies 63  Loot 13  Mult: 1.15x  Integrity ███████░░░ 199/300
+Rooms explored: 29 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. Only crumbs and a dented flask remain in the crate.
+You see: the crate is empty; you took its contents earlier.
+Exits: E, N, S, W
+HP 9/10  Supplies 62  Loot 13  Mult: 1.15x  Integrity ███████░░░ 197/300
+Rooms explored: 29 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [.] [?] [?]
+                            [?] [+] [+]
+                                [?] [.]
+                                [*] [*]
+                            [?] [P] [+]
+[@]                 [.] [.] [?]        
+[$] [?] [?] [.] [.] [+]                
+                [$] [.]                
+                [?] [?] [+]            
+                [+] [$]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+You see: the crate is empty; you took its contents earlier.
+Exits: E, S, W
+HP 9/10  Supplies 61  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 195/300
+Rooms explored: 29 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -3.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, N, S, W
+HP 6/10  Supplies 60  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 187/300
+Rooms explored: 30 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [.] [?] [?]
+                            [?] [+] [+]
+                                [?] [.]
+                                [*] [*]
+                        [P] [+] [?] [+]
+[@]                 [.] [.] [?]        
+[$] [?] [?] [?] [.] [+]                
+                [?] [.]                
+                [?] [?] [+]            
+                [+] [$]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, N, S, W
+HP 10/10  Supplies 55  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 175/300
+Rooms explored: 31 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! You take the scraps. +4 Supplies.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. Only crumbs and a dented flask remain in the crate.
+Exits: N, S
+HP 10/10  Supplies 58  Loot 13  Mult: 1.15x  Integrity ██████░░░░ 167/300
+Rooms explored: 32 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! You take the stock. +8 Supplies.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+Exits: N, S
+HP 10/10  Supplies 65  Loot 13  Mult: 1.15x  Integrity █████░░░░░ 159/300
+Rooms explored: 33 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+
+== Tax Collector's Room ==
+Coin glints under a collapsed writing desk.
+You see: a cache worth 3 loot. [L]oot it.
+Exits: E, N, S, W
+HP 10/10  Supplies 64  Loot 13  Mult: 1.15x  Integrity █████░░░░░ 151/300
+Rooms explored: 34 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > l
+! You take 3 loot. It only counts if you escape.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [.] [?] [?]
+                    [P]     [?] [?] [+]
+                    [+]         [?] [?]
+                    [+]         [*] [*]
+                    [.] [!] [+] [?] [+]
+[@]                 [.] [.] [?]        
+[$] [?] [?] [?] [.] [+]                
+                [?] [.]                
+                [?] [?] [+]            
+                [+] [$]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -1.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, N, S
+HP 9/10  Supplies 63  Loot 16  Mult: 1.15x  Integrity █████░░░░░ 143/300
+Rooms explored: 35 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! You take the hoard. +20 Supplies.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A sealed larder waits here, improbably untouched by time.
+Exits: E, N, S
+HP 9/10  Supplies 82  Loot 16  Mult: 1.15x  Integrity ████░░░░░░ 135/300
+Rooms explored: 36 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, N, S, W
+HP 9/10  Supplies 81  Loot 16  Mult: 1.15x  Integrity ████░░░░░░ 127/300
+Rooms explored: 37 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, S, W
+HP 9/10  Supplies 80  Loot 16  Mult: 1.15x  Integrity ████░░░░░░ 119/300
+Rooms explored: 38 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Damp Cellar ==
+Water pools between rotting barrels. The air tastes of iron.
+Exits: E, S
+HP 9/10  Supplies 79  Loot 16  Mult: 1.15x  Integrity ████░░░░░░ 111/300
+Rooms explored: 39 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Damp Cellar ==
+Water pools between rotting barrels. The air tastes of iron.
+Exits: E, N, W
+HP 9/10  Supplies 78  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 103/300
+Rooms explored: 40 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [.] [?] [?]
+                [?] [$]     [?] [?] [+]
+                [+] [+]         [?] [?]
+        [.] [.] [.] [+]         [*] [*]
+        [P]         [.] [!] [+] [?] [+]
+[@]                 [?] [.] [?]        
+[$] [?] [?] [?] [.] [?]                
+                [?] [.]                
+                [?] [?] [+]            
+                [?] [$]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, W
+HP 9/10  Supplies 77  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 95/300
+Rooms explored: 41 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -2.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, W
+HP 7/10  Supplies 76  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 87/300
+Rooms explored: 42 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                            [.] [?] [?]
+                [?] [$]     [?] [?] [+]
+                [+] [+]         [?] [?]
+        [.] [.] [.] [+]         [*] [?]
+[P] [.] [.]         [.] [!] [+] [?] [+]
+[@]                 [?] [.] [?]        
+[$] [?] [?] [?] [.] [?]                
+                [?] [.]                
+                [?] [?] [+]            
+                [?] [$]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+
+== Damp Cellar ==
+Water pools between rotting barrels. The air tastes of iron.
+Exits: E, N, S
+HP 7/10  Supplies 75  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 79/300
+Rooms explored: 43 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N
+HP 7/10  Supplies 74  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 71/300
+Rooms explored: 44 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+! Stone scrapes somewhere nearby. A new exit opens to the E.
+
+== The Unsealed Entrance ==
+The cold stone has split apart. Daylight and a way out wait up the stair. [X]tract when ready.
+Exits: E, N, S, W
+HP 7/10  Supplies 73  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 69/300
+Rooms explored: 44 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                                [.] [?] [?]
+                    [?] [$]     [?] [?] [+]
+                    [+] [+]         [?] [?]
+            [.] [.] [.] [+]         [*] [?]
+[.] [!] [.] [.]         [.] [!] [+] [?] [+]
+[.] [P]                 [?] [.] [?]        
+    [$] [?] [?] [?] [.] [?]                
+                    [?] [.]                
+                    [?] [?] [+]            
+                    [?] [?]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+! Stone scrapes somewhere nearby. A new exit opens to the S.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S
+HP 7/10  Supplies 72  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 67/300
+Rooms explored: 44 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -3.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: N
+HP 4/10  Supplies 71  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 59/300
+Rooms explored: 45 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You retrace a known route. Integrity -2.
+! Stone scrapes somewhere nearby. A new exit opens to the W.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S, W
+HP 4/10  Supplies 70  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 57/300
+Rooms explored: 45 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! The anchor steadies the world. Integrity +45.
+
+== Surveyor's Shrine ==
+A brass compass hums on a stone plinth.
+Special: the anchor's glow has faded.
+Exits: E, N
+HP 4/10  Supplies 69  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 94/300
+Rooms explored: 46 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                                    [.] [?] [?]
+                        [?] [$]     [?] [?] [+]
+                        [+] [+]         [?] [?]
+                [.] [.] [.] [+]         [*] [?]
+    [.] [!] [.] [.]         [.] [!] [+] [?] [+]
+[P] [.] [@]                 [?] [.] [?]        
+    [!] [$] [?] [?] [?] [.] [?]                
+                        [?] [?]                
+                        [?] [?] [+]            
+                        [?] [?]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S, W
+HP 4/10  Supplies 68  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 92/300
+Rooms explored: 46 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+
+== The Unsealed Entrance ==
+The cold stone has split apart. Daylight and a way out wait up the stair. [X]tract when ready.
+Exits: E, N, S, W
+HP 4/10  Supplies 67  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 90/300
+Rooms explored: 46 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S, W
+HP 10/10  Supplies 60  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 82/300
+Rooms explored: 46 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+! Stone scrapes somewhere nearby. A new exit opens to the S.
+
+== Surveyor's Shrine ==
+A brass compass hums on a stone plinth.
+Special: the anchor's glow has faded.
+Exits: E, N, S
+HP 10/10  Supplies 59  Loot 16  Mult: 1.15x  Integrity ███░░░░░░░ 80/300
+Rooms explored: 46 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! The room bites back. HP -3.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Flooded Step ==
+Black water hides a jagged run of submerged masonry.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, N, S
+HP 7/10  Supplies 58  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 72/300
+Rooms explored: 47 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +2; Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+! Stone scrapes somewhere nearby. A new exit opens to the W.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! You take the stock. +8 Supplies.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+Exits: E, N, S
+HP 9/10  Supplies 63  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 62/300
+Rooms explored: 48 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > r
+! You rest. HP +1; Integrity -2.
+! Stone scrapes somewhere nearby. A new exit opens to the W.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: N, S
+HP 10/10  Supplies 60  Loot 16  Mult: 1.15x  Integrity ██░░░░░░░░ 52/300
+Rooms explored: 49 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > n
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Forgotten Strongbox ==
+A small iron chest waits beneath a cloth gone green with mildew.
+You see: a cache worth 2 loot. [L]oot it.
+Exits: E, S
+HP 10/10  Supplies 59  Loot 16  Mult: 1.15x  Integrity █░░░░░░░░░ 44/300
+Rooms explored: 50 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > l
+! You take 2 loot. It only counts if you escape.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+! Stone scrapes somewhere nearby. A new exit opens to the W.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: N, S, W
+HP 10/10  Supplies 58  Loot 18  Mult: 1.15x  Integrity █░░░░░░░░░ 42/300
+Rooms explored: 50 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+You see: the crate is empty; you took its contents earlier.
+Exits: E, N, S, W
+HP 10/10  Supplies 57  Loot 18  Mult: 1.15x  Integrity █░░░░░░░░░ 40/300
+Rooms explored: 50 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                                    [?] [?] [?]
+[$]                     [?] [$]     [?] [?] [?]
+[?]                     [+] [+]         [?] [?]
+[P]             [.] [.] [?] [+]         [?] [?]
+[!] [.] [!] [.] [.]         [.] [?] [+] [?] [+]
+[?] [.] [@]                 [?] [.] [?]        
+    [!] [?] [?] [?] [?] [?] [?]                
+                        [?] [?]                
+                        [?] [?] [+]            
+                        [?] [?]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e 
+! You press into uncharted space. Integrity -8.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Tax Collector's Room ==
+Coin glints under a collapsed writing desk.
+You see: a cache worth 5 loot. [L]oot it.
+Exits: N, S, W
+HP 10/10  Supplies 56  Loot 18  Mult: 1.15x  Integrity █░░░░░░░░░ 32/300
+Rooms explored: 51 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > l
+! You take 5 loot. It only counts if you escape.
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Provision Store ==
+A waxed crate holds travel bread and a half-full canteen. A practical stock of travel bread and clean water fills the crate.
+You see: the crate is empty; you took its contents earlier.
+Exits: E, N, S, W
+HP 10/10  Supplies 55  Loot 23  Mult: 1.15x  Integrity █░░░░░░░░░ 30/300
+Rooms explored: 51 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You retrace a known route. Integrity -2.
+
+== Flooded Step ==
+Black water hides a jagged run of submerged masonry.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, N, S, W
+HP 10/10  Supplies 54  Loot 23  Mult: 1.15x  Integrity █░░░░░░░░░ 28/300
+Rooms explored: 51 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                                    [?] [?] [?]
+[$]                     [?] [$]     [?] [?] [?]
+[?]                     [+] [+]         [?] [?]
+[+] [$]         [.] [?] [?] [+]         [?] [?]
+[P] [.] [!] [.] [?]         [.] [?] [+] [?] [+]
+[?] [.] [@]                 [?] [.] [?]        
+    [!] [?] [?] [?] [?] [?] [?]                
+                        [?] [?]                
+                        [?] [?] [+]            
+                        [?] [?]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You press into uncharted space. Integrity -8.
+! You take the scraps. +4 Supplies.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Hunter's Cache ==
+Someone left a bundle of dry rations beneath a loose flagstone. Only crumbs and a dented flask remain in the crate.
+Exits: E, N, S, W
+HP 10/10  Supplies 57  Loot 23  Mult: 1.15x  Integrity █░░░░░░░░░ 20/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                                        [?] [?] [?]
+    [$]                     [?] [$]     [?] [?] [?]
+    [?]                     [+] [+]         [?] [?]
+    [+] [$]         [.] [?] [?] [+]         [?] [?]
+[P] [!] [.] [!] [.] [?]         [?] [?] [+] [?] [+]
+    [?] [.] [@]                 [?] [.] [?]        
+        [!] [?] [?] [?] [?] [?] [?]                
+                            [?] [?]                
+                            [?] [?] [+]            
+                            [?] [?]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Flooded Step ==
+Black water hides a jagged run of submerged masonry.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, N, S, W
+HP 10/10  Supplies 56  Loot 23  Mult: 1.15x  Integrity █░░░░░░░░░ 18/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Damp Cellar ==
+Water pools between rotting barrels. The air tastes of iron.
+Exits: E, N, S, W
+HP 10/10  Supplies 55  Loot 23  Mult: 1.15x  Integrity █░░░░░░░░░ 16/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+! Stone scrapes somewhere nearby. A new exit opens to the S.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, S, W
+HP 10/10  Supplies 54  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 14/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+! Stone scrapes somewhere nearby. A new exit opens to the N.
+
+== Stone Passage ==
+Old mortar flakes from the walls in small, patient drifts.
+Exits: E, N, W
+HP 10/10  Supplies 53  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 12/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > b
+
+== NOTEBOOK ==  N is up; ? marks a stale, unverified room.
+                                        [?] [?] [?]
+    [$]                     [?] [$]     [?] [?] [?]
+    [?]                     [+] [+]         [?] [?]
+    [+] [?]         [?] [?] [?] [+]         [?] [?]
+[+] [!] [.] [!] [P] [?]         [?] [?] [+] [?] [+]
+    [?] [.] [@]                 [?] [.] [?]        
+        [!] [?] [?] [?] [?] [?] [?]                
+                            [?] [?]                
+                            [?] [?] [+]            
+                            [?] [?]                
+@ entrance · . empty · + supplies · ! hazard · $ loot · * anchor · ? stale
+Auto-track: ON
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+! Stone scrapes somewhere nearby. A new exit opens to the N.
+
+== Bone Hall ==
+Loose ceiling stones shift above a floor bright with pale splinters.
+The immediate danger has passed, leaving a sour smell behind.
+Exits: E, N, S, W
+HP 10/10  Supplies 52  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 10/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > s
+! You retrace a known route. Integrity -2.
+
+== The Unsealed Entrance ==
+The cold stone has split apart. Daylight and a way out wait up the stair. [X]tract when ready.
+Exits: E, N, S, W
+HP 10/10  Supplies 51  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 8/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S, W
+HP 10/10  Supplies 50  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 6/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > w
+! You retrace a known route. Integrity -2.
+! Your notebook flickers: one earlier room is now unverified.
+! Stone scrapes somewhere nearby. A new exit opens to the W.
+
+== Surveyor's Shrine ==
+A brass compass hums on a stone plinth.
+Special: the anchor's glow has faded.
+Exits: E, N, S, W
+HP 10/10  Supplies 49  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 4/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+
+== Quiet Nook ==
+A shallow alcove shelters a nest of long-dead candles.
+Exits: E, N, S, W
+HP 10/10  Supplies 48  Loot 23  Mult: 1.15x  Integrity ░░░░░░░░░░ 2/300
+Rooms explored: 52 · ENTRANCE UNSEALED
+[N/E/S/W] Move  [L]oot [R]est [B]ook [T]rack [Note] [I]nspect [X]tract [Q]uit > e
+! You retrace a known route. Integrity -2.
+! Reality gives way. The dungeon falls out from under you.
+
+== RUN OVER ==
+Reality collapsed. Loot lost. Rooms explored: 52.
+
+== RUN RECAP ==
+Cause: reality collapse
+Rooms explored: 52  ·  Farthest distance: 22
+Moves back to entrance: 0  ·  Anchors found: 4
+Loot carried: 23  ·  Score at extraction: 1375
+Integrity at end: 0/300

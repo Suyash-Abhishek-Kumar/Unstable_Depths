@@ -31,6 +31,23 @@ leaving Integrity irrelevant and making instability symptoms rare.
 3. If RI becomes irrelevant, lower starting RI before changing the per-move
    costs again.
 
+## Playtest 3 — supply economy
+
+| Finding | Reading | Change |
+| --- | --- | --- |
+| A run ended two moves from extraction with 0 Supplies and 2 HP. | The player chose to push far beyond the threshold and misjudged the return: the extraction gamble is working. The earlier problem was that the last supply room did not refill enough. | Added a variable supply-cache table with average yield 8 and a low-supplies warning. |
+| A revisited Provision Store still described food and water after being emptied. | The text contradicted persisted room state, undermining the notebook's truthfulness rule. | Added depleted-cache text for revisited supply rooms. |
+| Eight of twenty mapped rooms were stale at 58% RI. | Tier-one Integrity symptoms are clearly felt and considered fair. | No Integrity change. |
+
+## Playtest 4 — extraction greed
+
+| Finding | Reading | Change |
+| --- | --- | --- |
+| A player returned to the entrance with enough supplies, chose to push out again, and died six moves from safety with 19 loot. | The extraction gamble produced an owned greed decision; the core loop is working. | No balance change. |
+| A 37-room run ended at 145/300 RI. | Supplies, not Integrity, are currently the binding clock. This is acceptable before reality bends consume RI. | Log anchors found and reassess once bends exist. |
+| The 40% hint remained after 35 rooms. | It has no useful meaning after unsealing. | Hide it after unsealing. |
+| The end screen only reported lost loot. | A recap turns a loss into a lesson and captures playtest metrics. | Added run recap metrics. |
+
 ## Established design decisions
 
 | Decision | Reason |

@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "dungeon_id": "build_1557655160",
+  "name": "Vault #5160",
+  "seed": 1557655160,
+  "planned_rooms": 14,
+  "threshold": 6,
+  "starting_hp": 10,
+  "starting_supplies": 15,
+  "starting_integrity": 300,
+  "danger_rating": 2,
+  "reward_rating": 3,
+  "score_multiplier": 1.15,
+  "briefing": {
+    "show_theme": true,
+    "show_danger": true
+  },
+  "rooms": [
+    {
+      "id": "r0",
+      "x": 0,
+      "y": 0,
+      "kind": "entrance",
+      "name": "The Sealed Entrance",
+      "description": "The stair behind you is sealed by cold, unmoving stone.",
+      "exits": [
+        "n",
+        "s"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r1",
+      "x": -1,
+      "y": 0,
+      "kind": "empty",
+      "name": "Quiet Nook",
+      "description": "A shallow alcove shelters a nest of long-dead candles.",
+      "exits": [
+        "e"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r2",
+      "x": -1,
+      "y": -1,
+      "kind": "hazard",
+      "name": "Bone Hall",
+      "description": "Loose ceiling stones shift above a floor bright with pale splinters.",
+      "exits": [
+        "n"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r3",
+      "x": -1,
+      "y": -2,
+      "kind": "empty",
+      "name": "Quiet Nook",
+      "description": "A shallow alcove shelters a nest of long-dead candles.",
+      "exits": [
+        "n"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r4",
+      "x": -1,
+      "y": -3,
+      "kind": "hazard",
+      "name": "Flooded Step",
+      "description": "Black water hides a jagged run of submerged masonry.",
+      "exits": [
+        "n"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r5",
+      "x": -2,
+      "y": -3,
+      "kind": "loot",
+      "name": "Tax Collector's Room",
+      "description": "Coin glints under a collapsed writing desk.",
+      "exits": [
+        "e"
+      ],
+      "loot": 5,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r6",
+      "x": -3,
+      "y": -3,
+      "kind": "loot",
+      "name": "Tax Collector's Room",
+      "description": "Coin glints under a collapsed writing desk.",
+      "exits": [
+        "e"
+      ],
+      "loot": 4,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r7",
+      "x": -3,
+      "y": -4,
+      "kind": "loot",
+      "name": "Tax Collector's Room",
+      "description": "Coin glints under a collapsed writing desk.",
+      "exits": [
+        "n"
+      ],
+      "loot": 3,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r8",
+      "x": -2,
+      "y": -4,
+      "kind": "anchor",
+      "name": "Glowing Alcove",
+      "description": "A steady blue seam in the wall makes the air feel briefly solid.",
+      "exits": [
+        "w"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r9",
+      "x": -1,
+      "y": -4,
+      "kind": "empty",
+      "name": "Stone Passage",
+      "description": "Old mortar flakes from the walls in small, patient drifts.",
+      "exits": [
+        "w"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r10",
+      "x": -1,
+      "y": -5,
+      "kind": "supplies",
+      "name": "Hunter's Cache",
+      "description": "Someone left a bundle of dry rations beneath a loose flagstone.",
+      "exits": [
+        "n"
+      ],
+      "loot": 0,
+      "supply_cache": "Scraps",
+      "supply_amount": 4
+    },
+    {
+      "id": "r11",
+      "x": -1,
+      "y": -6,
+      "kind": "hazard",
+      "name": "Bone Hall",
+      "description": "Loose ceiling stones shift above a floor bright with pale splinters.",
+      "exits": [
+        "n"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r12",
+      "x": -1,
+      "y": -7,
+      "kind": "loot",
+      "name": "Tax Collector's Room",
+      "description": "Coin glints under a collapsed writing desk.",
+      "exits": [
+        "n"
+      ],
+      "loot": 3,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r13",
+      "x": -1,
+      "y": -8,
+      "kind": "loot",
+      "name": "Tax Collector's Room",
+      "description": "Coin glints under a collapsed writing desk.",
+      "exits": [
+        "n"
+      ],
+      "loot": 3,
+      "supply_cache": "",
+      "supply_amount": 0
+    },
+    {
+      "id": "r14",
+      "x": -2,
+      "y": -8,
+      "kind": "empty",
+      "name": "Quiet Nook",
+      "description": "A shallow alcove shelters a nest of long-dead candles.",
+      "exits": [
+        "e"
+      ],
+      "loot": 0,
+      "supply_cache": "",
+      "supply_amount": 0
+    }
+  ],
+  "roll_log": [
+    {
+      "step_name": "Dungeon Scale & Depth",
+      "device": "coin_streak",
+      "table": {
+        "max_streak": 5
+      },
+      "mask": [],
+      "result": {
+        "streak": 0,
+        "flips": [
+          "TAILS"
+        ]
+      },
+      "reroll_count": 0,
+      "cost_paid": 0
+    },
+    {
+      "step_name": "Dungeon Scale & Depth",
+      "device": "coin_streak",
+      "table": {
+        "max_streak": 5
+      },
+      "mask": [],
+      "result": {
+        "streak": 1,
+        "flips": [
+          "HEADS",
+          "TAILS"
+        ]
+      },
+      "reroll_count": 1,
+      "cost_paid": 1
+    },
+    {
+      "step_name": "Dungeon Scale & Depth",
+      "device": "coin_streak",
+      "table": {
+        "max_streak": 5
+      },
+      "mask": [],
+      "result": {
+        "streak": 3,
+        "flips": [
+          "HEADS",
+          "HEADS",
+          "HEADS",
+          "TAILS"
+        ]
+      },
+      "reroll_count": 2,
+      "cost_paid": 2
+    },
+    {
+      "step_name": "Hazard & Trap Density",
+      "device": "two_d6",
+      "table": {
+        "dice": 2,
+        "sides": 6
+      },
+      "mask": [],
+      "result": 9,
+      "reroll_count": 0,
+      "cost_paid": 0
+    },
+    {
+      "step_name": "Hazard & Trap Density",
+      "device": "two_d6",
+      "table": {
+        "dice": 2,
+        "sides": 6
+      },
+      "mask": [],
+      "result": 3,
+      "reroll_count": 1,
+      "cost_paid": 1
+    },
+    {
+      "step_name": "Hazard & Trap Density",
+      "device": "two_d6",
+      "table": {
+        "dice": 2,
+        "sides": 6
+      },
+      "mask": [],
+      "result": 9,
+      "reroll_count": 2,
+      "cost_paid": 2
+    },
+    {
+      "step_name": "Vault Thematic Focus",
+      "device": "weighted",
+      "table": {
+        "empty": 40,
+        "supplies": 20,
+        "hazard": 20,
+        "loot": 15,
+        "anchor": 5,
+        "exit": 0
+      },
+      "mask": [],
+      "result": "empty",
+      "reroll_count": 0,
+      "cost_paid": 0
+    },
+    {
+      "step_name": "Vault Thematic Focus",
+      "device": "weighted",
+      "table": {
+        "empty": 40,
+        "supplies": 20,
+        "hazard": 20,
+        "loot": 15,
+        "anchor": 5,
+        "exit": 0
+      },
+      "mask": [],
+      "result": "loot",
+      "reroll_count": 1,
+      "cost_paid": 1
+    },
+    {
+      "step_name": "Reality Anchors & Exit Levers",
+      "device": "coin_streak",
+      "table": {
+        "max_streak": 5
+      },
+      "mask": [],
+      "result": {
+        "streak": 0,
+        "flips": [
+          "TAILS"
+        ]
+      },
+      "reroll_count": 0,
+      "cost_paid": 0
+    },
+    {
+      "step_name": "Reality Anchors & Exit Levers",
+      "device": "coin_streak",
+      "table": {
+        "max_streak": 5
+      },
+      "mask": [],
+      "result": {
+        "streak": 0,
+        "flips": [
+          "TAILS"
+        ]
+      },
+      "reroll_count": 1,
+      "cost_paid": 1
+    },
+    {
+      "step_name": "Reality Anchors & Exit Levers",
+      "device": "coin_streak",
+      "table": {
+        "max_streak": 5
+      },
+      "mask": [],
+      "result": {
+        "streak": 1,
+        "flips": [
+          "HEADS",
+          "TAILS"
+        ]
+      },
+      "reroll_count": 2,
+      "cost_paid": 2
+    }
+  ]
+}

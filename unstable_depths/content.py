@@ -8,6 +8,15 @@ ROOM_WEIGHTS = {
     "anchor": 5,
 }
 
+# Playtest 3: average supply yield is 8. A room's cache is resolved once when
+# the room is generated, just like its type and description.
+SUPPLY_CACHES = [
+    ("Scraps", 4, 35, "Only crumbs and a dented flask remain in the crate."),
+    ("Stock", 8, 40, "A practical stock of travel bread and clean water fills the crate."),
+    ("Cache", 12, 20, "A well-packed cache of rations is tucked beneath the flagstones."),
+    ("Hoard", 20, 5, "A sealed larder waits here, improbably untouched by time."),
+]
+
 ROOM_CONTENT = {
     "empty": [
         ("Damp Cellar", "Water pools between rotting barrels. The air tastes of iron."),
@@ -30,6 +39,11 @@ ROOM_CONTENT = {
         ("Glowing Alcove", "A steady blue seam in the wall makes the air feel briefly solid."),
         ("Surveyor's Shrine", "A brass compass hums on a stone plinth."),
     ],
+    "exit": [
+        ("Crumbling Grate", "Iron bars have rusted through. A narrow shaft leads up to open sky."),
+        ("Old Sump Drain", "Dry masonry gives way to a forgotten maintenance tunnel out."),
+    ],
 }
 
-TYPE_ICONS = {"entrance": "@", "empty": ".", "supplies": "+", "hazard": "!", "loot": "$", "anchor": "*"}
+TYPE_ICONS = {"entrance": "@", "empty": ".", "supplies": "+", "hazard": "!", "loot": "$", "anchor": "*", "exit": "^"}
+

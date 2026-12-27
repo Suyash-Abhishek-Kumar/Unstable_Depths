@@ -12,6 +12,8 @@ const line = (d: string, name = '') => `<path d="${d}"${name && ` class="${name}
 
 // ---------------------------------------------------------------- the room
 
+/** With this many supplies or more, the lantern is at its brightest. */
+const LANTERN = 10
 const LOW = 120, HIGH = 480, MID = 300, GAP = 46
 
 export function drawRoom(run: Run): string {
@@ -44,13 +46,18 @@ export function drawRoom(run: Run): string {
     const x = LOW + 25 + r() * 300, y = LOW + 25 + r() * 300
     cracks += strokes(r, [[x, y], [x + r() * 34 - 6, y + r() * 26 - 6], [x + r() * 48, y + r() * 44 - 10]], 2)
   }
+  // The lantern burns lower as supplies run out. Doors stay bright, whatever happens.
+  const fuel = Math.min(1, run.supplies / LANTERN)
+  const reach = Math.round(170 + 230 * fuel), dark = (0.88 * (1 - fuel)).toFixed(2)
   const corners = [[LOW - 86, LOW - 86], [HIGH + 14, LOW - 86], [LOW - 86, HIGH + 14], [HIGH + 14, HIGH + 14]] as const
   return `<svg viewBox="26 26 548 548" class="room" role="group" aria-label="${room.name}">
-    <defs><radialGradient id="light" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4a4334"/><stop offset=".55" stop-color="#2a2a28"/><stop offset="1" stop-color="#151a21" stop-opacity="0"/></radialGradient></defs>
+    <defs><radialGradient id="light" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4a4334"/><stop offset=".55" stop-color="#2a2a28"/><stop offset="1" stop-color="#151a21" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dark" gradientUnits="userSpaceOnUse" cx="300" cy="300" r="${reach}"><stop offset=".25" stop-color="#151a21" stop-opacity="0"/><stop offset="1" stop-color="#151a21" stop-opacity="${dark}"/></radialGradient></defs>
     <circle cx="300" cy="300" r="290" fill="url(#light)"/>
     <g class="shade">${corners.map(([x, y]) => line(hatch(r, x, y, 72, 72, 11))).join('')}${line(cracks)}</g>
     <g class="walls">${DIRECTIONS.map(wall).join('')}</g>
     <g class="thing ${room.kind}${run.returned ? ' gone' : ''}">${thing(room.kind, r, run.open)}</g>
+    <rect class="gloom" x="0" y="0" width="600" height="600" fill="url(#dark)"/>
     <g class="you">${line(strokes(r, [[284, 334], [290, 300], [300, 288], [312, 300], [318, 334], [284, 334]], 1.2), 'cloak')}${line(circle(r, 300, 280, 9))}${line(stroke(r, 314, 306, 328, 302))}${line(circle(r, 332, 310, 6), 'lamp')}</g>
     ${[...room.exits].map(door).join('')}
   </svg>`

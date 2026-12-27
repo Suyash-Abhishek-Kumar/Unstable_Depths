@@ -21,6 +21,8 @@ export const RULES = {
   changes: [{ below: 0.4, chance: 0.6, atOnce: 5 }, { below: 0.7, chance: 0.35, atOnce: 3 }],
   /** The longest detour a closing door may cause on the way home. */
   detour: 6,
+  /** When to warn: health and reality (%) this low, or this few supplies more than the way home needs. */
+  warn: { health: 3, reality: 25, spare: 2 },
   /** The dungeon reaches this many rooms from the entrance in each direction. */
   reach: 5,
   /** Share of the passages that are left over after every room is connected, kept as loops. */

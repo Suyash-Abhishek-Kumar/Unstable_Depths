@@ -4,7 +4,7 @@ import './style.css'
 import { drawNotebook, drawRoom, LEGEND } from './draw'
 import { SPENT, type Direction } from './dungeon'
 import { RULES } from './rules'
-import { Run, type Status } from './run'
+import { Run, type Stat, type Status } from './run'
 import { startTrembling } from './tremble'
 
 const game = document.getElementById('game')!
@@ -60,15 +60,33 @@ function ending(run: Run): string {
 
 /** The step last drawn, so the room fades in when you arrive and not when you mark the map. */
 let drawn = ''
+/** The numbers last shown, and how they have just changed. */
+let before: { seed: string; health: number; supplies: number; loot: number; percent: number } | null = null
+let changed: { health: number; supplies: number; loot: number; reality: number } | null = null
 
 function render() {
   if (!run) return title()
   const step = `${run.seed} ${run.moves}`
   const arrived = step !== drawn
+  const percent = Math.ceil(run.wholeness * 100)
   drawn = step
+  const now = { seed: run.seed, health: run.health, supplies: run.supplies, loot: run.loot, percent }
+  // Ordinary steps cost 1 supply and a little reality. Only what is out of the ordinary is worth showing.
+  if (arrived || run.health !== before?.health) {
+    const from = before?.seed === run.seed ? before : now
+    changed = {
+      health: now.health - from.health,
+      supplies: now.supplies - from.supplies === -1 ? 0 : now.supplies - from.supplies + (arrived && now.supplies > from.supplies ? 1 : 0),
+      loot: now.loot - from.loot,
+      reality: now.percent > from.percent ? now.percent - from.percent : 0,
+    }
+  } else changed = null
+  before = now
+  const about = new Set(run.notes.map((n) => n.about))
+  const lit = (stat: Stat) => (arrived && about.has(stat) ? ' lit' : '')
+  const by = (n = 0) => (n ? `<em class="${n > 0 ? 'up' : 'down'}" aria-hidden="true">${n > 0 ? '+' : '−'}${Math.abs(n)}</em>` : '')
   const { room } = run
   const over = run.status !== 'active'
-  const percent = Math.ceil(run.wholeness * 100)
   const door = run.open ? 'Entrance is open' : `Entrance opens in ${RULES.toOpen - run.explored} room${RULES.toOpen - run.explored === 1 ? '' : 's'}`
   const entrance = room.kind === 'entrance' && run.open
   const focused = (document.activeElement as HTMLElement | null)?.dataset
@@ -88,10 +106,10 @@ function render() {
     <section class="book"><header><h2>My notebook</h2><div class="legend">${LEGEND}</div></header>${drawNotebook(run, over)}
       <p class="hint">${over ? '&nbsp;' : 'Click a room to mark it: danger, not sure, come back.'}</p></section>
     <footer aria-label="Your state">
-      <div class="stat ${run.health <= 3 ? 'low' : ''}"><span>Health</span><b>${run.health}</b><i class="pips">${Array.from({ length: RULES.health }, (_, i) => `<i class="${i < run!.health ? 'on' : ''}"></i>`).join('')}</i></div>
-      <div class="stat ${run.supplies <= 3 ? 'low' : ''}" title="Each step uses 1. Without supplies, each step costs health."><span>Supplies</span><b>${run.supplies}</b></div>
-      <div class="stat"><span>Loot</span><b>${run.loot}</b></div>
-      <div class="stat ${percent < 40 ? 'low' : ''}" title="At 0, everything collapses. New rooms cost more than known ones."><span>Reality</span><b>${percent}%</b><i class="bar"><i style="width:${percent}%"></i></i></div>
+      <div class="stat ${run.health <= RULES.warn.health ? 'low' : ''}${lit('health')}" title="At 0, you die."><span>Health</span><b>${run.health}</b>${by(changed?.health)}<i class="pips">${Array.from({ length: RULES.health }, (_, i) => `<i class="${i < run!.health ? 'on' : ''}"></i>`).join('')}</i></div>
+      <div class="stat ${run.supplies <= 3 ? 'low' : ''}${lit('supplies')}" title="Each step uses 1. Without supplies, each step costs health."><span>Supplies</span><b>${run.supplies}</b>${by(changed?.supplies)}</div>
+      <div class="stat"><span>Loot</span><b>${run.loot}</b>${by(changed?.loot)}</div>
+      <div class="stat ${percent < 40 ? 'low' : ''}${lit('reality')}" title="At 0, everything collapses. New rooms cost more than known ones."><span>Reality</span><b>${percent}%</b>${by(changed?.reality)}<i class="bar"><i style="width:${percent}%"></i></i></div>
       <div class="stat door-state"><span>${door}</span></div>
     </footer>
   </main>`
@@ -101,7 +119,7 @@ function render() {
 
 // ---------------------------------------------------------------- input
 
-let last = 0
+let last = -Infinity
 function go(d: Direction) {
   // Holding a key down should not race through rooms.
   const now = performance.now()

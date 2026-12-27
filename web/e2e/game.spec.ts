@@ -15,6 +15,15 @@ function find(nerve: keyof typeof NERVES, fits: (run: Run) => boolean) {
   }
   throw new Error('no such run')
 }
+/** Plays the moves until something happens, and says how many it took. */
+function until(run: Run, moves: string, happened: (run: Run) => boolean): number {
+  for (let i = 0; i < moves.length; i++) {
+    if (moves[i] === 'r') run.rest()
+    else run.move(moves[i] as 'n')
+    if (happened(run)) return i + 1
+  }
+  throw new Error('it never happened')
+}
 async function enter(page: Page, seed: string) {
   await page.goto(`/?seed=${seed}`)
   await page.getByRole('button', { name: 'Enter this dungeon' }).click()
@@ -60,8 +69,7 @@ test('a whole run can be played with the keyboard, out and back', async ({ page 
 test('only the ink of changed rooms trembles', async ({ page }) => {
   const { seed, moves } = find('reckless', (r) => r.changes.length > 3)
   const run = new Run(seed)
-  let upTo = 0
-  while (!run.changes.length) run.move(moves[upTo++] as 'n')
+  const upTo = until(run, moves, (r) => r.changes.length > 0)
   await enter(page, seed)
   await press(page, moves.slice(0, upTo))
   await expect(page.getByText('The ink in your notebook is moving')).toBeVisible()
@@ -109,4 +117,24 @@ test('nothing scrolls or is cut off at the sizes itch.io uses', async ({ page })
     expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true)
     await shot(page, `size-${width}`)
   }
+})
+
+test('warnings light up the number they are about, and the lantern dims', async ({ page }) => {
+  const { seed, moves } = find('reckless', (r) => r.status === 'starved' && r.open)
+  const run = new Run(seed)
+  const upTo = until(run, moves, (r) => r.notes.some((n) => n.text.includes('map says')))
+  await enter(page, seed)
+  await press(page, moves[0])
+  await expect(page.getByText('At 0%, everything collapses')).toBeVisible()
+  await expect(page.locator('.stat.lit')).toContainText('Reality')
+  await page.waitForTimeout(400)
+  await shot(page, '10-first-step')
+  const gloom = () => page.locator('#dark stop').last().getAttribute('stop-opacity').then(Number)
+  expect(await gloom()).toBe(0)
+  await press(page, moves.slice(1, upTo))
+  await expect(page.getByText(/left.*your map says/i)).toBeVisible()
+  await expect(page.locator('.stat.lit')).toContainText('Supplies')
+  expect(await gloom()).toBeGreaterThan(0)
+  await page.waitForTimeout(400)
+  await shot(page, '11-warning')
 })

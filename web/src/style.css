@@ -5,7 +5,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html, body, #game { height: 100%; }
-body { background: var(--night); color: var(--chalk); font: 19px/1.4 'Alegreya Variable', Georgia, serif; overflow: hidden; user-select: none; }
+body { background: var(--night); color: var(--chalk); font: 19px/1.4 'Alegreya Variable', Georgia, serif; overflow: hidden; user-select: none; font-variant-numeric: lining-nums; }
 h1 { font-size: 30px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 button { font: inherit; font-size: 17px; color: var(--chalk); background: #232b35; border: 1px solid #46525f; border-radius: 5px; padding: 7px 14px; cursor: pointer; }
 button:hover:not(:disabled) { background: #303b48; }
@@ -36,6 +36,7 @@ kbd { font: inherit; font-size: 0.8em; opacity: 0.7; border: 1px solid currentCo
 .room .loot path, .room .glow, .room .lamp { stroke: var(--lamp) !important; }
 .room .anchor path { stroke: var(--strange) !important; }
 .room .gone { opacity: 0.35; }
+.room .gloom { pointer-events: none; }
 .room .cloak { fill: #151a21; }
 .door { cursor: pointer; outline: none; }
 .door rect { fill: transparent; }
@@ -71,6 +72,12 @@ kbd { font: inherit; font-size: 0.8em; opacity: 0.7; border: 1px solid currentCo
 .stat { display: flex; align-items: center; gap: 9px; }
 .stat span { color: var(--dim); }
 .stat b { font-size: 23px; font-variant-numeric: lining-nums tabular-nums; }
+.stat { position: relative; }
+.stat em { position: absolute; left: 50%; top: -27px; z-index: 1; line-height: 1; font-style: normal; text-shadow: 0 0 6px var(--night), 0 0 6px var(--night); font-weight: 700; font-size: 25px; pointer-events: none; animation: change 1.8s ease-out both; }
+.stat .up { color: var(--good); } .stat .down { color: var(--bad); }
+@keyframes change { 0% { opacity: 0; transform: translateY(16px); } 15%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+.stat.lit::before { content: ''; position: absolute; inset: -5px -12px; border: 2px solid var(--lamp); border-radius: 6px; pointer-events: none; animation: lit 4s ease-out both; }
+@keyframes lit { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 .stat.low b { color: var(--bad); }
 .pips { display: flex; gap: 3px; }
 .pips i { width: 9px; height: 15px; border: 1px solid #6c5550; border-radius: 2px; }
@@ -94,4 +101,4 @@ kbd { font: inherit; font-size: 0.8em; opacity: 0.7; border: 1px solid currentCo
   .play { height: auto; grid-template: auto auto auto / minmax(0, 1fr); }
   .stage { height: 58vh; } .book { margin: 0 10px 10px; height: 92vw; }
 }
-@media (prefers-reduced-motion: reduce) { .arrived .room { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .arrived .room { animation: none; } @keyframes change { 0%, 90% { opacity: 1; } 100% { opacity: 0; } } }

@@ -140,4 +140,48 @@ describe('a run', () => {
     const marks = [1, 2, 3, 4].map(() => (run.mark(HOME), run.pages.get(HOME)!.mark))
     expect(marks).toEqual(['danger', 'doubt', 'return', null])
   })
+
+  it('explains reality and supplies on the first two steps', () => {
+    for (const seed of seeds.slice(0, 10)) {
+      const said: (string | undefined)[] = []
+      replay(seed, play(new Run(seed), NERVES.careful).slice(0, 2), (run) => said.push(run.notes.at(-1)?.about))
+      expect(said).toEqual(['reality', 'supplies'])
+    }
+  })
+
+  it('warns before supplies run out, from what the map says, without nagging', () => {
+    let runs = 0
+    for (const seed of seeds) {
+      let warned = 0, steps = 0
+      const end = replay(seed, play(new Run(seed), NERVES.reckless), (run) => {
+        steps++
+        const note = run.notes.find((n) => / left\b.*map says/.test(n.text))
+        if (!note) return
+        warned++
+        expect(note.text).toContain(`${run.supplies} suppl`)
+        expect(note.text).toContain(`home is ${run.mappedWayHome} room`)
+      })
+      if (end.status === 'starved' && end.open) {
+        runs++
+        expect(warned).toBeGreaterThan(0)
+      }
+      expect(warned).toBeLessThan(steps / 3)
+    }
+    expect(runs).toBeGreaterThan(3)
+  })
+
+  it('warns about low health and failing reality', () => {
+    const run = new Run('test 4')
+    for (const d of 'xx') { void d; run.move([...run.room.exits][0]) }
+    run.health = 3
+    run.supplies = 50
+    run.move([...run.room.exits][0])
+    if (run.status === 'active') expect(run.notes.at(-1)!.about).toBe('health')
+    run.health = 10
+    run.reality = 25
+    run.move([...run.room.exits][0])
+    expect(run.notes.at(-1)!.about).toBe('reality')
+    run.move([...run.room.exits][0])
+    expect(run.notes.some((n) => n.about === 'reality')).toBe(false)
+  })
 })

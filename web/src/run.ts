@@ -13,7 +13,9 @@ export type Page = { x: number; y: number; kind: Kind; exits: Set<Direction>; ma
 export type Status = 'active' | 'escaped' | 'dead' | 'starved' | 'collapsed'
 /** What the dungeon did behind your back. */
 export type Change = { type: 'shut' | 'opened' | 'hazard'; rooms: string[] }
-export type Note = { text: string; tone: 'plain' | 'good' | 'bad' | 'strange' }
+export type Stat = 'health' | 'supplies' | 'reality'
+/** `about` points at the number this is about, so the screen can light it up. */
+export type Note = { text: string; tone: 'plain' | 'good' | 'bad' | 'strange'; about?: Stat }
 
 export class Run {
   readonly dungeon: Dungeon
@@ -35,6 +37,8 @@ export class Run {
   /** What happened in the last turn. */
   notes: Note[] = []
   private readonly luck: Random
+  /** Warnings already given, so none repeats until things have got better. */
+  private readonly warned = new Set<string>()
 
   constructor(readonly seed: string) {
     this.dungeon = buildDungeon(seed)
@@ -65,7 +69,7 @@ export class Run {
     this.moves++
     if (this.supplies > 0) {
       this.supplies--
-      if (this.supplies === 0) this.say('That was the last of your supplies. Every step now costs health.', 'bad')
+      if (this.supplies === 0) this.say('That was the last of your supplies. Every step now costs health.', 'bad', 'supplies')
     } else {
       this.say('No supplies left. The step costs 1 health.', 'bad')
       this.hurt(1, 'starved')
@@ -88,6 +92,7 @@ export class Run {
     if (fresh && this.explored === RULES.toOpen) this.say('Far away, stone grinds on stone. The entrance is open.', 'good')
     this.drain(fresh ? RULES.newRoom : RULES.knownRoom)
     if (this.status === 'active') this.unsettle()
+    if (this.status === 'active') this.advise()
     return true
   }
 
@@ -114,7 +119,43 @@ export class Run {
     if (page) page.mark = MARKS[(MARKS.indexOf(page.mark) + 1) % MARKS.length]
   }
 
-  private say(text: string, tone: Note['tone'] = 'plain') { this.notes.push({ text, tone }) }
+  /** Steps to the entrance if the notebook is right. */
+  get mappedWayHome(): number | null {
+    return route(this.here, HOME, (id) => this.pages.get(id) ?? null)?.length ?? null
+  }
+
+  private say(text: string, tone: Note['tone'] = 'plain', about?: Stat) { this.notes.push({ text, tone, about }) }
+
+  /** Explains each number the first time it matters, and warns before it is too late. One line a turn at most. */
+  private advise() {
+    if (this.moves === 1) return this.say('New rooms wear reality thin. At 0%, everything collapses.', 'plain', 'reality')
+    if (this.moves === 2) return this.say('Each step uses 1 supply. Without any, each step costs health.', 'plain', 'supplies')
+
+    const home = this.mappedWayHome
+    const spare = this.supplies - (home ?? 0)
+    const percent = Math.ceil(this.wholeness * 100)
+    const { warn } = RULES
+    /** Most urgent first. Each is ready to be given again once its trouble has passed. */
+    const warnings: { id: string; now: boolean; over: boolean; text: string; about: Stat }[] = [
+      { id: 'health', now: this.health <= warn.health, over: this.health > warn.health + 1, about: 'health',
+        text: `You are badly hurt. ${this.health} health left.` },
+      { id: 'reality', now: percent <= warn.reality, over: percent > warn.reality + 10, about: 'reality',
+        text: `Reality is down to ${percent}%. Get out while there is a way out.` },
+      { id: 'short', now: this.open && this.supplies > 0 && spare < 0, over: spare >= 0, about: 'supplies',
+        text: `${count(this.supplies)} left, and your map says home is ${home} rooms away. The rest will cost health.` },
+      { id: 'tight', now: this.open && this.supplies > 0 && spare >= 0 && spare <= warn.spare && home !== null && home > 0, over: spare > warn.spare + 2, about: 'supplies',
+        text: `${count(this.supplies)} left. Your map says home is ${home} room${home === 1 ? '' : 's'} away.` },
+      { id: 'few', now: !this.open && this.supplies > 0 && this.supplies <= 3, over: this.supplies > 5, about: 'supplies',
+        text: `Only ${count(this.supplies)} left, and the entrance is still sealed.` },
+    ]
+    for (const w of warnings) if (w.over) this.warned.delete(w.id)
+    const next = warnings.find((w) => w.now && !this.warned.has(w.id))
+    if (!next) return
+    this.warned.add(next.id)
+    // Being short of supplies already says more than being close to it.
+    if (next.id === 'short') this.warned.add('tight')
+    this.say(next.text, 'bad', next.about)
+  }
 
   private write(room: Room) {
     const id = idOf(room)
@@ -221,6 +262,8 @@ export class Run {
     return route(this.here, HOME, (id) => (this.pages.has(id) ? this.dungeon.get(id)! : null))?.length ?? null
   }
 }
+
+const count = (supplies: number) => `${supplies} ${supplies === 1 ? 'supply' : 'supplies'}`
 
 /** The shortest way between two rooms, for whichever rooms `look` knows. */
 export function route(from: string, to: string, look: (id: string) => { x: number; y: number; exits: Set<Direction> } | null): Direction[] | null {

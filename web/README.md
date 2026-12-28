@@ -35,6 +35,7 @@ Then open http://localhost:5180. After the first time, only `source .venv/bin/ac
 - New rooms cost more Reality than known ones. Anchors give some back. At 0, everything collapses.
 - Loot is worth more further from the entrance, and counts only if you climb out.
 - Below 70% Reality, rooms you have mapped can change: a door closes, a door opens, or a danger moves in. The notebook doesn't tell you, but the ink of a changed room trembles and smears.
+- The game explains Reality and supplies on your first two steps, and warns you when supplies, health or Reality run low. Supply warnings trust your map, so they can be wrong too.
 - Fairness: a few rooms at most are wrong at once, and there is always a way home through rooms you have seen.
 
 ## Where things are

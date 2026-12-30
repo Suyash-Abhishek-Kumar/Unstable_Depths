@@ -21,7 +21,7 @@ kbd { font: inherit; font-size: 0.8em; opacity: 0.7; border: 1px solid currentCo
 .title .lead { font-size: 23px; }
 .title ul { list-style: none; padding: 0; display: grid; gap: 8px; color: #c5c7c0; }
 .title b { color: var(--chalk); }
-.title button { font-size: 21px; padding: 10px 22px; }
+.title button.main { font-size: 21px; padding: 10px 22px; }
 
 .play { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); }
 .scene { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
@@ -86,6 +86,8 @@ kbd { font: inherit; font-size: 0.8em; opacity: 0.7; border: 1px solid currentCo
 .bar i { display: block; height: 100%; background: var(--strange); transition: width 0.3s; }
 .low .bar i { background: var(--bad); }
 .door-state { margin-left: auto; }
+.sound { padding: 5px 9px; line-height: 0; align-self: center; }
+.sound svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .door-state span { color: var(--chalk); }
 
 .ending { grid-row: 1 / -1; padding: 28px 40px; display: flex; flex-direction: column; justify-content: center; gap: 16px; max-width: 580px; width: 100%; margin: 0 auto; }

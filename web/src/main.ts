@@ -1,10 +1,12 @@
 import '@fontsource-variable/alegreya'
 import '@fontsource/caveat-brush'
 import './style.css'
+import { afterMove, afterRest, remember } from './cues'
 import { drawNotebook, drawRoom, LEGEND } from './draw'
 import { SPENT, type Direction } from './dungeon'
 import { RULES } from './rules'
 import { Run, type Stat, type Status } from './run'
+import { play, soundOn, toggleSound } from './sound'
 import { startTrembling } from './tremble'
 
 const game = document.getElementById('game')!
@@ -16,9 +18,22 @@ function start(seed: string) {
   run = new Run(seed)
   history.replaceState(null, '', `?seed=${encodeURIComponent(seed)}`)
   render()
+  play(['seal'], run.wholeness)
 }
 
 // ---------------------------------------------------------------- screens
+
+const soundButton = () => `<button class="sound" data-do="sound" aria-label="Sound: ${soundOn() ? 'on' : 'off'}" title="Sound is ${soundOn() ? 'on' : 'off'} (M)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.5V5L7 9.5z"/><path d="${soundOn() ? 'M15.5 9c1.6 1.8 1.6 4.2 0 6M18.3 6.5c3 3.3 3 7.7 0 11' : 'M16 9.5l5 5M21 9.5l-5 5'}"/></svg></button>`
+
+/** Changes only the button, so nothing else on the screen restarts. */
+function switchSound() {
+  toggleSound()
+  const old = game.querySelector<HTMLElement>('.sound')!
+  const focused = old === document.activeElement
+  old.outerHTML = soundButton()
+  if (focused) game.querySelector<HTMLElement>('.sound')!.focus()
+}
 
 function title() {
   const seed = new URLSearchParams(location.search).get('seed')
@@ -30,7 +45,7 @@ function title() {
       <li><b>Get out.</b> Loot is worth more the deeper you go, but only if you carry it back to the entrance.</li>
       <li><b>Watch the ink.</b> When reality weakens, mapped rooms change. The ink of a changed room trembles.</li>
     </ul>
-    <button class="main" data-do="start">${seed ? 'Enter this dungeon' : 'Enter the dungeon'}</button>
+    <div class="row"><button class="main" data-do="start">${seed ? 'Enter this dungeon' : 'Enter the dungeon'}</button>${soundButton()}</div>
   </main>`
   game.querySelector('button')!.focus()
 }
@@ -90,7 +105,7 @@ function render() {
   const door = run.open ? 'Entrance is open' : `Entrance opens in ${RULES.toOpen - run.explored} room${RULES.toOpen - run.explored === 1 ? '' : 's'}`
   const entrance = room.kind === 'entrance' && run.open
   const focused = (document.activeElement as HTMLElement | null)?.dataset
-  const focus = focused?.page ? `[data-page="${focused.page}"]` : focused?.go ? `[data-go="${focused.go}"]` : null
+  const focus = focused?.page ? `[data-page="${focused.page}"]` : focused?.go ? `[data-go="${focused.go}"]` : focused?.do === 'sound' ? '.sound' : null
   game.innerHTML = `<main class="play ${percent < 40 ? 'failing' : ''}">
     <section class="scene">${over ? ending(run) : `
       <div class="stage${arrived ? ' arrived' : ''}">${drawRoom(run)}</div>
@@ -111,6 +126,7 @@ function render() {
       <div class="stat"><span>Loot</span><b>${run.loot}</b>${by(changed?.loot)}</div>
       <div class="stat ${percent < 40 ? 'low' : ''}${lit('reality')}" title="At 0, everything collapses. New rooms cost more than known ones."><span>Reality</span><b>${percent}%</b>${by(changed?.reality)}<i class="bar"><i style="width:${percent}%"></i></i></div>
       <div class="stat door-state"><span>${door}</span></div>
+      ${soundButton()}
     </footer>
   </main>`
   if (over) game.querySelector<HTMLElement>('[data-do=new]')!.focus()
@@ -120,22 +136,30 @@ function render() {
 // ---------------------------------------------------------------- input
 
 let last = -Infinity
+/** The hum follows reality, and stops with the run. */
+const hum = (run: Run) => (run.status === 'active' ? run.wholeness : null)
 function go(d: Direction) {
   // Holding a key down should not race through rooms.
   const now = performance.now()
-  if (!run || now - last < 140 || !run.move(d)) return
+  if (!run || now - last < 140) return
+  const before = remember(run)
+  if (!run.move(d)) return
   last = now
   render()
+  play(afterMove(before, run), hum(run))
 }
 
 function act(what: string) {
+  if (what === 'sound') return switchSound()
   if (what === 'start') return start(new URLSearchParams(location.search).get('seed') || freshSeed())
   if (what === 'new') return start(freshSeed())
   if (!run) return
   if (what === 'again') return start(run.seed)
+  const before = remember(run)
   if (what === 'rest') run.rest()
   if (what === 'escape') run.escape()
   render()
+  play(what === 'rest' ? afterRest(before, run) : ['escaped'], hum(run))
 }
 
 function press(target: Element): boolean {
@@ -146,6 +170,7 @@ function press(target: Element): boolean {
   else if (run?.status === 'active') {
     run.mark(el.dataset.page!)
     render()
+    play(['mark'], run.wholeness)
   }
   return true
 }
@@ -160,6 +185,7 @@ window.addEventListener('keydown', (e) => {
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
   const target = e.target as Element
   if ((key === 'Enter' || key === ' ') && !target.closest('button') && press(target)) e.preventDefault()
+  if (key === 'm' && !e.repeat) return switchSound()
   if (run?.status !== 'active') return
   if (KEYS[key]) {
     e.preventDefault() // Inside itch.io, arrow keys would scroll the page.

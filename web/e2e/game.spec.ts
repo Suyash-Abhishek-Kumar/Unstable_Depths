@@ -111,7 +111,7 @@ test('nothing scrolls or is cut off at the sizes itch.io uses', async ({ page })
     await page.setViewportSize({ width, height })
     await enter(page, 'e2e1')
     await page.getByRole('button', { name: /^Go / }).first().click()
-    for (const part of [page.getByRole('button', { name: /^Rest/ }), page.locator('footer'), page.locator('.book > .map'), page.locator('.room')]) {
+    for (const part of [page.getByRole('button', { name: /^Rest/ }), page.getByRole('button', { name: /^Sound/ }), page.locator('footer'), page.locator('.book > .map'), page.locator('.room')]) {
       await expect(part).toBeInViewport({ ratio: 1 })
     }
     expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true)
@@ -137,4 +137,67 @@ test('warnings light up the number they are about, and the lantern dims', async 
   expect(await gloom()).toBeGreaterThan(0)
   await page.waitForTimeout(400)
   await shot(page, '11-warning')
+})
+
+/** Counts every sound the page starts, and whether the sound is running. */
+async function listen(page: Page) {
+  await page.addInitScript(() => {
+    const heard = { count: 0, contexts: [] as AudioContext[] }
+    Object.assign(window, { heard })
+    for (const kind of [OscillatorNode, AudioBufferSourceNode]) {
+      const start = kind.prototype.start
+      kind.prototype.start = function (this: AudioScheduledSourceNode, ...args: number[]) {
+        heard.count++
+        if (!heard.contexts.includes(this.context as AudioContext)) heard.contexts.push(this.context as AudioContext)
+        return start.apply(this as never, args as never)
+      } as never
+    }
+  })
+  return () => page.evaluate(() => {
+    const { heard } = window as unknown as { heard: { count: number; contexts: AudioContext[] } }
+    return { count: heard.count, states: heard.contexts.map((c) => c.state) }
+  })
+}
+
+test('sound plays, can be turned off anywhere, and stays off', async ({ page }) => {
+  const heard = await listen(page)
+  await page.goto('/?seed=e2e1')
+  expect((await heard()).count).toBe(0)
+  await page.getByRole('button', { name: 'Enter this dungeon' }).click()
+  await expect.poll(async () => (await heard()).states).toEqual(['running'])
+  const door = page.getByRole('button', { name: /^Go / }).first()
+  const start = (await heard()).count
+  await door.click()
+  await expect.poll(async () => (await heard()).count).toBeGreaterThan(start)
+
+  await page.getByRole('button', { name: 'Sound: on' }).click()
+  await expect(page.getByRole('button', { name: 'Sound: off' })).toBeFocused()
+  await expect.poll(async () => (await heard()).states).toEqual(['suspended'])
+  const off = (await heard()).count
+  const supplies = page.locator('.stat', { hasText: 'Supplies' }).locator('b')
+  const had = await supplies.innerText()
+  await page.waitForTimeout(145)
+  await door.click()
+  await expect(supplies).not.toHaveText(had)
+  expect((await heard()).count).toBe(off)
+  await page.keyboard.press('m')
+  await expect.poll(async () => (await heard()).states).toEqual(['running'])
+  await page.keyboard.press('m')
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Sound: off' })).toBeVisible()
+  await page.keyboard.press('m')
+  await expect(page.getByRole('button', { name: 'Sound: on' })).toBeVisible()
+  await shot(page, '12-title-sound')
+})
+
+test('the game still works where the browser refuses storage and sound', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new Error('refused') } })
+    Object.defineProperty(window, 'AudioContext', { value: undefined })
+  })
+  await enter(page, 'e2e1')
+  await page.keyboard.press('m')
+  await expect(page.getByRole('button', { name: 'Sound: off' })).toBeVisible()
+  await page.getByRole('button', { name: /^Go / }).first().click()
+  await expect(page.getByText('Entrance opens in 5 rooms')).toBeVisible()
 })

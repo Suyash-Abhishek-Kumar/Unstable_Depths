@@ -36,6 +36,7 @@ Then open http://localhost:5180. After the first time, only `source .venv/bin/ac
 - Loot is worth more further from the entrance, and counts only if you climb out.
 - Below 70% Reality, rooms you have mapped can change: a door closes, a door opens, or a danger moves in. The notebook doesn't tell you, but the ink of a changed room trembles and smears.
 - The game explains Reality and supplies on your first two steps, and warns you when supplies, health or Reality run low. Supply warnings trust your map, so they can be wrong too.
+- Sound: press M or the speaker button to turn it off. The hum drifts out of tune as Reality fails. Only the first map change is heard; later ones are silent, so you still have to read the ink.
 - Fairness: a few rooms at most are wrong at once, and there is always a way home through rooms you have seen.
 
 ## Where things are
@@ -47,6 +48,7 @@ Then open http://localhost:5180. After the first time, only `source .venv/bin/ac
 | `src/run.ts` | The rules of a run, without any drawing |
 | `src/ink.ts`, `src/draw.ts` | Hand-drawn lines, the room and the notebook |
 | `src/tremble.ts` | The clue: when changed ink moves |
+| `src/cues.ts`, `src/sound.ts` | Which sounds a turn makes, and how each is made (no sound files) |
 | `src/bots.ts`, `src/balance.ts` | Bots for checking the balance |
 
 A dungeon's seed is in the address, such as `?seed=abc`, so a link opens the same dungeon.
